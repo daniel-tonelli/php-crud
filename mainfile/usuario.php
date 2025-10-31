@@ -1,0 +1,40 @@
+<?php require_once "mainfile/header.php"; ?>
+    <div style="text-align: right; margin: 20px 0px 10px;">
+        <a id="btnAddAction" href="index.php?action=usuario-add"><img src="mainfile/image/icon-add.png" />Agregar Usuario</a>
+    </div>
+    <div id="toys-grid">
+        <table cellpadding="10" cellspacing="1">
+            <thead>
+                <tr>
+                    <th><strong>Usuario</strong></th>
+                    <th><strong>Rol</strong></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php
+                if (! empty($result)) {
+                    foreach ($result as $k => $v) {
+                ?>
+                <tr>
+                    <td><?php echo $result[$k]["usuario"]; ?></td>
+                    <td><?php echo $result[$k]["id_rol"]; ?></td>
+                    <td><a class="btnEditAction"
+                        href="index.php?action=usuario-edit&id=<?php echo $result[$k]["id"]; ?>">
+                        <img src="mainfile/image/icon-edit.png" />
+                        </a>
+                        <a onclick="return confirm('Confirma Eliminar Registro?');" class="btnDeleteAction" 
+                        href="index.php?action=usuario-delete&id=<?php echo $result[$k]["id"]; ?>">
+                        <img src="mainfile/image/icon-delete.png" />
+                        </a>
+                    </td>
+                </tr>
+                <?php
+                    }
+                }
+                ?>
+            <tbody>
+        
+        </table>
+    </div>
+</body>
+</html>
