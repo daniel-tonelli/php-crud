@@ -6,7 +6,7 @@
     <div>
         <label style="padding-top: 20px;">Rol</label> <span
             id="rol-info" class="info"></span><br /> <input type="text"
-            name="name" id="name" class="demoInputBox">
+            name="rol" id="rol" class="demoInputBox">
     </div>
     <div>
         <input type="submit" name="add" id="btnSubmit" value="Agregar" />

@@ -10,6 +10,7 @@ class Usuario
     
     function addUsuario($usuario, $password, $rol) {
         $query = "INSERT INTO usuarios (usuario, password, id_rol) VALUES (?, ?, ?)";
+        $password = password_hash($password, PASSWORD_BCRYPT);
         $paramType = "ssi";
         $paramValue = array(
             $usuario,
@@ -22,7 +23,8 @@ class Usuario
     }
     
     function editUsuario($usuario, $password, $rol, $id) {
-        $query = "UPDATE usuarios SET usuario  = ?,password  = ?,rol  = ? WHERE id = ?";
+        $query = "UPDATE usuarios SET usuario  = ?,password  = ?,id_rol  = ? WHERE id = ?";
+        $password=password_hash($password,PASSWORD_BCRYPT);
         $paramType = "ssii";
         $paramValue = array(
             $usuario,
@@ -53,9 +55,30 @@ class Usuario
         $result = $this->db_handle->runQuery($query, $paramType, $paramValue);
         return $result;
     }
-    
+
+    function pwdVerify($name, $password)
+    {
+        $query = "SELECT * FROM usuarios WHERE usuario = ?";
+        $paramType = "s";
+        $paramValue = array(
+            $name
+        );
+        $result = $this->db_handle->runQuery($query, $paramType, $paramValue);
+        if (isset($result) && count($result)===1) {
+            if (password_verify($password,$result[0]["password"])) {
+                return $result;
+            }
+        }
+        return false;
+    }
+
+
     function getAllUsuario() {
-        $sql = "SELECT * FROM usuarios ORDER BY id";
+        $sql = "SELECT usuarios.*, roles.rol
+                FROM usuarios
+                INNER JOIN roles
+                ON usuarios.id_rol=roles.id
+                ORDER BY usuarios.id";
         $result = $this->db_handle->runBaseQuery($sql);
         return $result;
     }

@@ -17,15 +17,20 @@
                 ?>
                 <tr>
                     <td><?php echo $result[$k]["usuario"]; ?></td>
-                    <td><?php echo $result[$k]["id_rol"]; ?></td>
+                    <td><?php echo $result[$k]["rol"]; ?></td>
                     <td><a class="btnEditAction"
                         href="index.php?action=usuario-edit&id=<?php echo $result[$k]["id"]; ?>">
                         <img src="mainfile/image/icon-edit.png" />
                         </a>
+                        <?php
+                    if (isset($_SESSION["rol"]) && $_SESSION["rol"] == 1) {
+                        ?>
                         <a onclick="return confirm('Confirma Eliminar Registro?');" class="btnDeleteAction" 
                         href="index.php?action=usuario-delete&id=<?php echo $result[$k]["id"]; ?>">
                         <img src="mainfile/image/icon-delete.png" />
-                        </a>
+                        </a><?php
+                    }
+                    ?>
                     </td>
                 </tr>
                 <?php

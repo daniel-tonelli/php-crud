@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once ("clases/DBController.php");
 require_once("clases/Student.php");
 require_once("clases/Attendance.php");
@@ -7,8 +8,8 @@ require_once("clases/Rol.php");
 
 $db_handle = new DBController();
 
-$action = "";
-if (!empty($_GET["action"])) {
+$action = "login";
+if (!empty($_GET["action"]) && isset($_SESSION["usuario"])) {
     $action = $_GET["action"];
 }
 switch ($action) {
@@ -106,7 +107,7 @@ switch ($action) {
                     "type" => "error"
                 );
             } else {
-                header("Location: index.php");
+                header("Location: index.php?action=student");
             }
         }
         require_once "mainfile/student-add.php";
@@ -128,13 +129,13 @@ switch ($action) {
             
             $student->editStudent($name, $roll_number, $dob, $class, $student_id);
             
-            header("Location: index.php");
+            header("Location: index.php?action=student");
         }
         
         $result = $student->getStudentById($student_id);
         require_once "mainfile/student-edit.php";
         break;
-    
+
     case "student-delete":
         $student_id = $_GET["id"];
         $student = new Student();
@@ -142,7 +143,32 @@ switch ($action) {
         $student->deleteStudent($student_id);
         
         $result = $student->getAllStudent();
-        require_once "mainfile/student.php";
+        require_once "mainfile/student.php?action=student";
+        break;
+
+    case "login":
+        if (isset($_GET['logout'])) {
+            session_unset();
+            session_destroy();
+            header("Location: index.php");
+            exit;
+        }
+        if (isset($_POST['add'])) {
+            $name = $_POST['usuario'];
+            $password = $_POST['password'];
+
+            $usuario = new Usuario();
+            $result = $usuario->pwdVerify($name, $password);
+            if (empty($insertId)) {
+                $response = array(
+                    "message" => "Usuario o contraseña inexistente.",
+                    "type" => "error"
+                );
+            } else {
+                header("Location: index.php");
+            }
+        }
+        require_once "mainfile/login.php";
         break;
 
     case "usuario":
@@ -155,10 +181,10 @@ switch ($action) {
         if (isset($_POST['add'])) {
             $name = $_POST['usuario'];
             $password = $_POST['password'];
-            $rol = $_POST['id_rol'];
+            $id_rol = $_POST['id_rol'];
 
             $usuario = new Usuario();
-            $insertId = $usuario->addUsuario($name, $password, $rol);
+            $insertId = $usuario->addUsuario($name, $password, $id_rol);
             if (empty($insertId)) {
                 $response = array(
                     "message" => "Problema al agregar un nuevo registro",
@@ -168,6 +194,8 @@ switch ($action) {
                 header("Location: index.php?action=usuario");
             }
         }
+        $rol = new Rol();
+        $result1 = $rol->getAllRol();
         require_once "mainfile/usuario-add.php";
         break;
 
@@ -178,13 +206,14 @@ switch ($action) {
         if (isset($_POST['add'])) {
             $name = $_POST['usuario'];
             $password = $_POST['password'];
-            $rol = $_POST['id_rol'];
+            $id_rol = $_POST['id_rol'];
 
-            $usuario->editUsuario($name, $password, $rol, $usuario_id);
+            $usuario->editUsuario($name, $password, $id_rol, $usuario_id);
 
             header("Location: index.php?action=usuario");
         }
-
+        $rol = new Rol();
+        $result1 = $rol->getAllRol();
         $result = $usuario->getUsuarioById($usuario_id);
         require_once "mainfile/usuario-edit.php";
         break;

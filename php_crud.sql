@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 31-10-2025 a las 15:35:06
+-- Tiempo de generación: 31-10-2025 a las 18:11:21
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -24,90 +24,6 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `cursos`
---
-
-CREATE TABLE `cursos` (
-  `id` int(11) NOT NULL,
-  `nombre` varchar(100) NOT NULL,
-  `nivel` varchar(50) DEFAULT NULL,
-  `turno` varchar(50) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Volcado de datos para la tabla `cursos`
---
-
-INSERT INTO `cursos` (`id`, `nombre`, `nivel`, `turno`) VALUES
-(1, '1°A', 'Primario', 'Mañana'),
-(2, '2°B', 'Primario', 'Tarde');
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `docentes`
---
-
-CREATE TABLE `docentes` (
-  `id` int(11) NOT NULL,
-  `nombre` varchar(100) NOT NULL,
-  `especialidad` varchar(100) DEFAULT NULL,
-  `email` varchar(100) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Volcado de datos para la tabla `docentes`
---
-
-INSERT INTO `docentes` (`id`, `nombre`, `especialidad`, `email`) VALUES
-(1, 'María López', 'Matemática', 'maria@colegio.edu.ar'),
-(2, 'Carlos Pérez', 'Historia', 'carlos@colegio.edu.ar');
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `evaluaciones`
---
-
-CREATE TABLE `evaluaciones` (
-  `id` int(11) NOT NULL,
-  `alumno_id` int(11) NOT NULL,
-  `materia` varchar(100) DEFAULT NULL,
-  `nota` decimal(4,2) DEFAULT NULL,
-  `fecha` date DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Volcado de datos para la tabla `evaluaciones`
---
-
-INSERT INTO `evaluaciones` (`id`, `alumno_id`, `materia`, `nota`, `fecha`) VALUES
-(1, 1, 'Matemática', 8.50, '2025-09-01'),
-(2, 1, 'Historia', 7.00, '2025-09-15');
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `materias`
---
-
-CREATE TABLE `materias` (
-  `id` int(11) NOT NULL,
-  `nombre` varchar(100) NOT NULL,
-  `docente` varchar(100) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Volcado de datos para la tabla `materias`
---
-
-INSERT INTO `materias` (`id`, `nombre`, `docente`) VALUES
-(1, 'Matemática', 'María López'),
-(2, 'Historia', 'Carlos Pérez');
-
--- --------------------------------------------------------
-
---
 -- Estructura de tabla para la tabla `roles`
 --
 
@@ -121,7 +37,10 @@ CREATE TABLE `roles` (
 --
 
 INSERT INTO `roles` (`id`, `rol`) VALUES
-(1, 'Administrador');
+(1, 'Administrador'),
+(2, 'Editor'),
+(3, 'Administrativo'),
+(4, 'Consultor');
 
 -- --------------------------------------------------------
 
@@ -185,7 +104,10 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id`, `usuario`, `password`, `id_rol`) VALUES
-(2, 'admin', '', 1);
+(2, 'admin', '$2y$10$0ZKaHSjz5QnUKHjJWH3Xte1u/7R0wsiPAxpm6G7WgyhwqCZFeRI6q', 1),
+(3, 'editor', '$2y$10$eWpm0VZD1PS4uqroZQ8tOOxmlB2fNvtbi0EP5Z1lak1Sgej8HHWqK', 2),
+(4, 'lector', '$2y$10$Qa7O4QP0qScQ.cXJga2tfeT7pYLSEjqIIo8dC0hnf/JoJpdXnsBxS', 3),
+(5, 'consultor', '$2y$10$VLb0th8bg9VO1ABHy.6woe8rsrYjBKREWtstylCN5tSIkTQE3lowG', 4);
 
 --
 -- Índices para tablas volcadas
@@ -226,7 +148,7 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de la tabla `roles`
 --
 ALTER TABLE `roles`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `tbl_asistencia`
@@ -244,7 +166,7 @@ ALTER TABLE `tbl_estudiante`
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Restricciones para tablas volcadas
