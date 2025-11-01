@@ -5,6 +5,9 @@ if (isset($result) && $result) {
     header("Location: index.php?action=student");
     exit;
 }
+if (isset($response)){
+    echo $response["type"].": ". $response["message"];
+}
 ?>
 <form name="frmAdd" method="post" action="index.php?action=login" id="frmAdd"
     onSubmit="return validate();">
@@ -19,7 +22,7 @@ if (isset($result) && $result) {
         <input type="password" name="password" id="password" class="demoInputBox">
     </div>
     <div>
-        <input type="submit" name="add" id="btnSubmit" value="Ingresar" />
+        <input type="submit" name="ingresar" id="btnSubmit" value="Ingresar" />
     </div>
     </div>
 </form>

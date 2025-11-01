@@ -153,13 +153,13 @@ switch ($action) {
             header("Location: index.php");
             exit;
         }
-        if (isset($_POST['add'])) {
+        if (isset($_POST['ingresar'])) {
             $name = $_POST['usuario'];
             $password = $_POST['password'];
 
             $usuario = new Usuario();
             $result = $usuario->pwdVerify($name, $password);
-            if (empty($insertId)) {
+            if (!isset($result) || !$result) {
                 $response = array(
                     "message" => "Usuario o contraseña inexistente.",
                     "type" => "error"

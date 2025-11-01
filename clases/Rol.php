@@ -39,6 +39,7 @@ class Rol
             $rol_id
         );
         $this->db_handle->update($query, $paramType, $paramValue);
+        // verificar líneas afectadas
     }
     
     function getRolById($id) {
